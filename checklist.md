@@ -2,7 +2,7 @@
 
 An import-only journal for Delta Exchange Order History. Upload a monthly CSV or paste comma-separated or tab-separated data with headers. Review each local trading day or the full month. No broker connection, API key, database or backend.
 
-**Status** — Steps 1 through 7 complete locally. Step 8 approved for GitHub Pages. Earlier manual trades and capital records remain in encrypted backups for compatibility and are excluded from current reports.
+**Status** — Steps 1 through 8 complete. [Trade Tracker is live on GitHub Pages](https://deepaksingh74.github.io/trade-tracker/). Earlier manual trades and capital records remain in encrypted backups for compatibility and are excluded from current reports.
 
 ## 1. Confirm how you trade
 
@@ -129,15 +129,15 @@ The curve shows cumulative realized net at day-end. Drawdown uses every exit, in
 
 - Lint, type checks and production build passed. All 56 tests passed in each of Asia/Kolkata, America/New_York and Pacific/Auckland. The fictional Step 4 backup opened and survived resaving with the extended fill schema.
 - The sample Delta report reconciled in memory across closed trades, including fees, daily totals, symbol totals and direction totals. No source CSV was added to the project.
-- Run `npm run test:browser` with local Chrome installed to rebuild and test the production assets at the local `/trade-tracker/` path. The 1280 px and 375 px profiles passed entry, navigation, reload, restore, lock and failed-save checks. These are viewport tests in headless Chrome. Physical phones and the deployed site remain untested.
+- Run `npm run test:browser` with local Chrome installed to rebuild and test the production assets at the local `/trade-tracker/` path. The 1280 px and 375 px profiles passed entry, navigation, reload, restore, lock and failed-save checks. These are viewport tests in headless Chrome. The live site passed the same viewport checks. Physical phones remain untested.
 - The browser run observed only 36 static GET requests for the HTML, JavaScript and CSS. Storage inspection found only the encrypted journal envelope in localStorage. An HTML-like status field rendered as text.
 
-## 8. Release when ready
+## 8. Release
 
-- [ ] Choose local use or static hosting. For free GitHub Pages use a public code repository, configure the project base path and GitHub Actions deployment, and enforce HTTPS. Review repository history and build output for private files before publishing.
-- [ ] Prefer a dedicated origin. Other projects under the same username.github.io host share browser storage access. Encryption protects locked data. Scripts running while unlocked can still read the journal.
-- [ ] Verify navigation, saving, reloading, and restoring with fictional trades on the final site. Export before moving from localhost or changing the site address. Storage does not follow the move.
-- [x] Document setup, calculations, backup routine, restore procedure, and limitations in README. Keep a separate known-good backup before upgrades.
+- [x] Published the reviewed source on the public main branch. GitHub Actions deploys only the built site to GitHub Pages with HTTPS enforced.
+- [x] Reviewed the hosting origin. The standard GitHub Pages project address shares its origin with other projects on the same username.github.io host. Only host trusted projects on that origin.
+- [x] Verified the live build with fictional data at desktop and phone widths, including file import, paste, navigation, encrypted saving, reload, restore, lock and failed saves. [Deployment run](https://github.com/DEEPAKsingh74/trade-tracker/actions/runs/53161066213).
+- [x] Documented setup, calculations, backup routine and restore procedure in README. Export a separate encrypted backup before moving from localhost or upgrading. Local storage does not follow a change of address.
 
 ## Hosting and storage references
 
