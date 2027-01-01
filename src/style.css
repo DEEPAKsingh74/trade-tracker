@@ -1,0 +1,1068 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    15px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #16223b;
+  background: #f5f7fb;
+  font-variant-numeric: tabular-nums;
+  --line: #dfe5ee;
+  --blue: #295ce6;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+label,
+small,
+header,
+.toolbar,
+.period,
+.brand,
+.brand span,
+.local,
+.chart {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+button,
+a {
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+  color: var(--blue);
+  cursor: pointer;
+}
+button,
+.filter,
+.period {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: #32415b;
+  height: 41px;
+  padding: 0 14px;
+  justify-content: center;
+}
+button svg {
+  width: 17px;
+}
+button:hover,
+.period label:hover {
+  background: #f1f5ff;
+}
+:focus-visible,
+.filter:focus-within,
+.period label:focus-within {
+  outline: 3px solid #df8b15;
+  outline-offset: 2px;
+}
+.skip {
+  position: fixed;
+  top: -100px;
+  background: white;
+  z-index: 3;
+  padding: 10px;
+}
+.skip:focus {
+  top: 0;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 222px;
+  background: #101d35;
+  color: #fff;
+  padding: 32px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: -0.65px;
+  font-weight: 700;
+  padding-left: 9px;
+}
+.brand span {
+  background: #4274ff;
+  border-radius: 10px;
+  padding: 7px;
+}
+nav {
+  margin-top: 48px;
+  display: grid;
+  gap: 6px;
+}
+nav a {
+  color: #bbc7db;
+  border-radius: 9px;
+  padding: 14px;
+  gap: 14px;
+}
+nav a:hover {
+  background: #1b2b47;
+}
+nav a[aria-current] {
+  background: #233e71;
+  color: #fff;
+}
+nav a[aria-current] svg {
+  color: #87b4ff;
+}
+.local {
+  margin-top: auto;
+  padding: 20px 10px 0;
+  border-top: 1px solid #30405a;
+  color: #bbc7db;
+  font-size: 13px;
+}
+main {
+  margin-left: 222px;
+  padding: 44px clamp(24px, 5vw, 85px) 70px;
+}
+main > * {
+  max-width: 1140px;
+  margin: auto;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+small,
+p {
+  font-size: 14px;
+  color: #596983;
+  line-height: 1.5;
+}
+.primary {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  padding: 0 18px;
+  box-shadow: 0 3px 6px #295ce624;
+}
+.primary:hover {
+  background: #1648c7;
+}
+.toolbar {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.period {
+  padding: 0;
+  gap: 0;
+}
+.period button,
+.filter button {
+  border: 0;
+  background: transparent;
+  padding: 0 10px;
+}
+.period label {
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  cursor: pointer;
+  height: 100%;
+  padding: 0 8px;
+}
+.period input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.period input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.filter {
+  margin-left: auto;
+  gap: 8px;
+}
+.filter input {
+  width: 106px;
+  outline: none;
+  border: none;
+  font-size: 14px;
+}
+.filter button {
+  padding: 0;
+}
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 2px 4px #17284004;
+}
+.week,
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 8px;
+  gap: 4px;
+}
+.week button {
+  height: 72px;
+  flex-direction: column;
+  gap: 6px;
+  border: none;
+  font-size: 13px;
+  color: #60708a;
+}
+.week b {
+  font-size: 18px;
+  color: #182846;
+}
+.week [aria-pressed="true"],
+.calendar [aria-current] {
+  background: var(--blue);
+  color: #fff;
+}
+.week [aria-pressed="true"] b {
+  color: white;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 20px auto;
+}
+.metrics section {
+  padding: 21px;
+}
+.metrics svg,
+.empty > svg {
+  color: var(--blue);
+}
+.metrics strong {
+  display: block;
+  font-size: 27px;
+  margin-top: 14px;
+}
+h2 {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 55px 20px;
+}
+.chart {
+  color: var(--blue);
+  background: #ecf2ff;
+  padding: 15px;
+  border-radius: 22px;
+  margin-bottom: 6px;
+}
+.empty a {
+  margin-top: 10px;
+}
+.empty a:hover {
+  text-decoration: underline;
+}
+.calendar {
+  padding: 16px;
+  gap: 6px;
+}
+.calendar small {
+  justify-content: center;
+  padding-bottom: 8px;
+}
+.calendar button {
+  height: 64px;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  padding: 24px;
+  margin: 0;
+}
+dt {
+  color: #586983;
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+dialog {
+  width: min(430px, 94vw);
+  border: 0;
+  border-radius: 18px;
+  color: inherit;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #0a172d80;
+}
+dialog header {
+  margin: 0;
+}
+dialog h2 {
+  border: 0;
+  padding: 0;
+  font-size: 21px;
+}
+form {
+  display: grid;
+  gap: 16px;
+}
+form label {
+  justify-content: space-between;
+  font-size: 14px;
+}
+form input {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 60%;
+}
+@media (max-width: 960px) {
+  aside {
+    position: static;
+    width: 100%;
+    padding: 16px 20px;
+    gap: 16px;
+  }
+  .brand {
+    padding: 0;
+  }
+  nav {
+    margin: 0;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  nav a {
+    justify-content: center;
+    padding: 10px;
+    gap: 6px;
+  }
+  .local {
+    display: none;
+  }
+  main {
+    margin: 0;
+    padding: 26px 20px;
+  }
+}
+@media (max-width: 680px) {
+  aside {
+    padding: 14px 10px 8px;
+  }
+  .brand {
+    padding-left: 6px;
+    font-size: 18px;
+  }
+  nav a {
+    flex-direction: column;
+    font-size: 12px;
+    padding: 8px 0;
+  }
+  main {
+    padding: 22px 14px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  header {
+    margin-bottom: 22px;
+  }
+  .primary {
+    padding: 0 12px;
+  }
+  small {
+    font-size: 12px;
+  }
+  .filter {
+    margin-left: 0;
+    width: 100%;
+    justify-content: start;
+  }
+  .filter input {
+    flex: 1;
+    min-width: 0;
+  }
+  .period {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .period label {
+    font-size: 13px;
+    padding: 0;
+    gap: 4px;
+  }
+  .period button {
+    padding: 0 6px;
+  }
+  .week,
+  .calendar {
+    gap: 2px;
+    padding: 5px;
+  }
+  .week button,
+  .calendar button {
+    font-size: 12px;
+    height: 54px;
+    padding: 0;
+  }
+  .week b {
+    font-size: 15px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 12px auto;
+  }
+  .metrics section {
+    padding: 14px;
+  }
+  .metrics strong {
+    font-size: 22px;
+    margin-top: 8px;
+  }
+  .empty {
+    padding: 36px 16px;
+  }
+  h2,
+  dl {
+    padding: 16px;
+  }
+  .calendar button {
+    height: 42px;
+  }
+}
+select {
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 7px;
+  padding: 5px;
+}
+.balances {
+  margin-block: 14px;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+.balances h2 {
+  padding: 0 0 12px;
+}
+.balances > div,
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+.ledger > p,
+.ledger > label,
+.ledger form,
+.entry,
+.ledger > .balances {
+  margin: 18px;
+}
+.ledger form,
+.entry {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.fields label {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  min-width: 0;
+}
+.fields input,
+.fields select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+}
+.entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+[role="alert"] {
+  color: #af2836;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.gate {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 14px;
+  background: linear-gradient(145deg, #e7efff, #f5f7fb 60%);
+}
+.gate section {
+  width: min(100%, 450px);
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+  padding: clamp(18px, 5vw, 36px);
+  box-shadow: 0 16px 55px #16377712;
+}
+.gate .brand {
+  padding: 0;
+}
+.gate .brand span {
+  color: white;
+}
+.gate h1 {
+  font-size: 26px;
+  margin: 0;
+}
+.gate form,
+.gate label {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.gate form {
+  gap: 18px;
+}
+.gate input {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+.gate .confirm {
+  grid-template-columns: 20px auto;
+  line-height: 1.5;
+}
+.gate section > p:last-child,
+.backup p:last-child {
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.backup {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-top: 1px solid var(--line);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.vault-notice:not(:empty) {
+  margin-bottom: 18px;
+  border-radius: 10px;
+  padding: 12px;
+  background: #e9efff;
+  display: grid;
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .actions span {
+    display: none;
+  }
+  .actions button {
+    padding: 0 9px;
+  }
+  main > header {
+    flex-wrap: wrap;
+  }
+  .gate {
+    grid-template-columns: 100%;
+  }
+}
+.backup-review {
+  display: grid;
+  gap: 14px;
+}
+.backup-review [role="status"] {
+  padding: 12px;
+  background: #edf3ff;
+  border-radius: 10px;
+  color: #243f75;
+}
+.trade-form {
+  width: min(690px, 96vw);
+  max-height: 92dvh;
+  padding: 22px;
+}
+.trade-form form {
+  gap: 14px;
+}
+.trade-form fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 0;
+  padding: 14px;
+  min-width: 0;
+}
+.trade-form legend {
+  color: var(--blue);
+  font-weight: 600;
+  padding: 0 6px;
+}
+.trade-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.trade-fields label {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 13px;
+}
+.trade-fields input,
+.trade-fields select {
+  height: 40px;
+  width: 100%;
+  min-width: 0;
+  background: white;
+  color: inherit;
+}
+.trade-fields .wide {
+  grid-column: span 2;
+}
+.trade-form textarea {
+  font: inherit;
+  width: 60%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+}
+.trade-form .estimate {
+  background: #edf3ff;
+  padding: 14px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.danger {
+  background: #ad283e;
+  color: white;
+}
+.danger:hover {
+  background: #83162f;
+}
+.history article {
+  padding: 20px 24px;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--line);
+}
+.trade-head,
+.day-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.day-summary {
+  padding: 16px 22px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.day-summary small {
+  width: 100%;
+}
+.history .actions,
+.trade-form .actions {
+  flex-wrap: wrap;
+}
+.history details {
+  margin: 14px 0;
+}
+.history summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 14px;
+}
+.fill {
+  margin-top: 10px;
+  border-left: 2px solid #ccdafa;
+  padding-left: 12px;
+  font-size: 14px;
+}
+.profit {
+  color: #087252;
+}
+.loss {
+  color: #ad283e;
+}
+.metrics strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  .trade-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trade-form {
+    padding: 14px;
+  }
+  .history article {
+    padding: 16px;
+  }
+  .trade-form input,
+  .trade-form select {
+    font-size: 16px;
+  }
+  .history button {
+    padding: 8px;
+  }
+}
+.delta-body,
+.delta fieldset {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  padding: 20px;
+}
+.delta fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+}
+.delta fieldset label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.delta input:not([type="checkbox"]),
+.delta select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.delta label,
+.delta table {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.delta summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 600;
+}
+.delta details,
+.delta [role="alert"] {
+  max-height: 230px;
+  overflow: auto;
+}
+.delta [role="alert"] p {
+  color: inherit;
+}
+.delta .actions {
+  flex-wrap: wrap;
+}
+.delta-scroll {
+  overflow: auto;
+  max-height: 420px;
+}
+.delta table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+}
+.delta td,
+.delta th,
+.delta caption {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.delta th {
+  position: sticky;
+  top: 0;
+  background: #f5f7fb;
+}
+.delta caption {
+  text-align: left;
+  font-weight: bold;
+}
+.delta .day-summary {
+  margin: 0;
+}
+.month-report {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.month-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.month-title p {
+  width: 100%;
+}
+.month-report section > p {
+  padding: 0 20px 16px;
+}
+.month-report h2 + p {
+  padding-top: 14px;
+}
+.month-report .calendar button {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  font-size: 14px;
+  min-height: 84px;
+  height: auto;
+  padding: 8px 4px;
+  overflow-wrap: anywhere;
+}
+.month-report .calendar button b {
+  font-weight: 500;
+  font-size: 13px;
+}
+.month-report .calendar button small {
+  min-height: 17px;
+  font-size: 12px;
+  color: inherit;
+}
+.month-report .calendar button[aria-current] {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+  color: inherit;
+  background: #edf3ff;
+}
+.month-report .calendar button.positive {
+  color: #087252;
+  background: #e1f7ee;
+}
+.month-report .calendar button.negative {
+  color: #a12740;
+  background: #ffebef;
+}
+.month-report .calendar button.flat {
+  background: #ebeff5;
+}
+.month-report .calendar button:hover {
+  border-color: var(--blue);
+}
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 16px;
+}
+.month-grid dl {
+  gap: 12px;
+  padding: 18px;
+}
+.month-grid dt {
+  font-size: 13px;
+}
+.month-grid dd {
+  font-weight: 600;
+  margin-top: 4px;
+}
+.curve svg {
+  width: 100%;
+  font-size: 14px;
+  fill: #51617a;
+  display: block;
+}
+.table-wrap {
+  overflow: auto;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: right;
+  white-space: nowrap;
+}
+.table-wrap th,
+.table-wrap td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.table-wrap th {
+  background: #f5f7fb;
+  color: #50607a;
+  font-weight: 500;
+}
+.table-wrap th:first-child {
+  text-align: left;
+}
+.table-wrap button {
+  height: auto;
+  padding: 0;
+  border: none;
+  color: var(--blue);
+  text-align: left;
+}
+.table-wrap button:hover {
+  text-decoration: underline;
+}
+.activity {
+  max-height: 420px;
+}
+.activity th {
+  position: sticky;
+  top: 0;
+}
+.toolbar select {
+  height: 41px;
+  max-width: 100%;
+}
+@media (max-width: 680px) {
+  .month-report .calendar button {
+    font-size: 11px;
+    min-height: 68px;
+    padding: 4px 1px;
+  }
+  .month-report .calendar button small {
+    font-size: 10px;
+  }
+  .toolbar select {
+    font-size: 13px;
+    flex: 1;
+    min-width: 110px;
+  }
+  .curve svg {
+    font-size: 19px;
+  }
+}
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body {
+    background: white;
+    font-size: 11pt;
+  }
+  aside,
+  .skip,
+  header .actions,
+  .toolbar,
+  .vault-notice,
+  .month-report .actions,
+  dialog,
+  header select {
+    display: none !important;
+  }
+  main {
+    margin: 0;
+    padding: 0;
+  }
+  .panel,
+  .table-wrap,
+  .table-wrap tr,
+  .month-title {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  .month-report,
+  .month-grid {
+    display: block;
+  }
+  .month-report section {
+    margin: 10px 0;
+  }
+  .month-report .panel:has(.table-wrap),
+  .table-wrap {
+    break-inside: auto;
+  }
+  .table-wrap {
+    overflow: visible;
+    max-height: none;
+  }
+  .table-wrap table {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    table-layout: fixed;
+    font-size: 9pt;
+  }
+  .table-wrap th,
+  .table-wrap td,
+  .table-wrap button {
+    padding: 4px;
+    font-size: 9pt;
+  }
+  .table-wrap th {
+    position: static;
+  }
+  .metrics {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .metrics section {
+    padding: 10px;
+  }
+  .metrics strong {
+    font-size: 15pt;
+  }
+  .month-grid dl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .month-report .calendar button {
+    min-height: 55px;
+    padding: 2px;
+    font-size: 10pt;
+  }
+}
+.delta textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font: 14px monospace;
+  resize: vertical;
+}
+.delta label:has(textarea) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.delta [aria-pressed="true"] {
+  background: #e9efff;
+  color: var(--blue);
+  border-color: var(--blue);
+}
+@media (max-width: 960px) {
+  nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
